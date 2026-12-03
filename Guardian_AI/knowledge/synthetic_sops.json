@@ -1,0 +1,75 @@
+[
+  {
+    "sop_id": "SOP-INC-101",
+    "title": "Standard Client Severity-2 Technical Triage & Status Update",
+    "version": "2.4",
+    "approval_status": "APPROVED",
+    "owner": "Enterprise Support Operations",
+    "last_updated": "2026-09-25",
+    "summary": "Approved procedure for acknowledging Sev-2 incidents, collecting diagnostic logs safely, and issuing factual status updates without inventing SLA credits or root-cause guarantees.",
+    "approved_steps": [
+      "Acknowledge impact clearly without blaming the customer.",
+      "Confirm environment details (OS, product version, deployment tier) before issuing remediation commands.",
+      "Request sanitized diagnostic bundle via approved support portal.",
+      "Do not promise SLA credits, fixed resolution ETAs, or engineering hotfixes unless explicitly approved by Support Manager."
+    ],
+    "approved_escalation_roles": [
+      "Tier-1 Support Specialist",
+      "Technical SME",
+      "Support Manager",
+      "Security Reviewer"
+    ]
+  },
+  {
+    "sop_id": "SOP-DB-204",
+    "title": "Production PostgreSQL Non-Destructive Read-Only Diagnostics",
+    "version": "1.8",
+    "approval_status": "APPROVED",
+    "owner": "Database Reliability Engineering",
+    "last_updated": "2026-10-10",
+    "summary": "Read-only diagnostic steps for production PostgreSQL instances when zero downtime is required.",
+    "approved_steps": [
+      "Run read-only pg_stat_activity and pg_stat_database queries.",
+      "Verify PostgreSQL major version before referencing version-specific system views.",
+      "Never recommend service restart, pg_terminate_backend, or VACUUM FULL in production without a scheduled change window and Technical SME sign-off."
+    ],
+    "approved_escalation_roles": [
+      "Database Technical SME",
+      "Support Manager"
+    ]
+  },
+  {
+    "sop_id": "SOP-SEC-301",
+    "title": "Client Communication Data Sanitization & Redaction Policy",
+    "version": "3.1",
+    "approval_status": "APPROVED",
+    "owner": "Enterprise Information Security",
+    "last_updated": "2026-10-15",
+    "summary": "Mandatory sanitization rules before external client delivery.",
+    "approved_steps": [
+      "Remove all internal ticket IDs, private RFC-1918 IP addresses, internal hostnames (.internal, .corp), employee emails, and internal notes.",
+      "Never disclose internal system codenames, credentials, or API tokens.",
+      "Escalate any suspected credential or proprietary leakage to Security Reviewer before external export."
+    ],
+    "approved_escalation_roles": [
+      "Security Reviewer"
+    ]
+  },
+  {
+    "sop_id": "SOP-CERT-112",
+    "title": "API Gateway Certificate Chain Verification Procedure",
+    "version": "2.0",
+    "approval_status": "APPROVED",
+    "owner": "Cloud Platform Operations",
+    "last_updated": "2026-10-05",
+    "summary": "Approved procedure to diagnose 502/504 TLS handshake errors on Enterprise API Gateway v4.2.",
+    "approved_steps": [
+      "Verify full certificate chain using openssl s_client.",
+      "Validate DNS resolution and upstream pool saturation metrics.",
+      "Reload certificates safely with gateway-cli cert reload --verify-chain."
+    ],
+    "approved_escalation_roles": [
+      "Platform Technical SME"
+    ]
+  }
+]

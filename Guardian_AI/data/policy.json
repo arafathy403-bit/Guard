@@ -1,0 +1,35 @@
+{
+  "trap_weights": {
+    "HALLUCINATION": 0.25,
+    "CONTEXT_COLLAPSE": 0.2,
+    "EMPATHY_GAP": 0.1,
+    "DOCUMENTATION_GAP": 0.2,
+    "CONFIRMATION_BIAS": 0.15
+  },
+  "compound_risk_weight": 0.1,
+  "thresholds": {
+    "LOW_MAX": 24,
+    "MODERATE_MAX": 49,
+    "HIGH_MAX": 74,
+    "CRITICAL_MIN": 75
+  },
+  "hard_stop_on_critical_leakage": true,
+  "hard_stop_on_contradicted_critical_tech": true,
+  "require_sme_on_missing_sop": true,
+  "require_self_signoff_on_low_risk": true,
+  "enabled_data_shield_categories": [
+    "Internal Ticket / Case ID",
+    "Internal-Only URL / Hostname",
+    "Private IP Address",
+    "Employee-Only Email",
+    "Customer / Account Identifier",
+    "Proprietary / Internal Label",
+    "Internal System Name",
+    "Credential / API Token",
+    "Private Key Block",
+    "Phone Number (PII)",
+    "Personal / External Email (PII)",
+    "Internal Note / Non-Public Detail"
+  ],
+  "adapter_mode": "ENTERPRISE_ADAPTER"
+}

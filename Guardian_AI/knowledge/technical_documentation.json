@@ -1,0 +1,159 @@
+[
+  {
+    "doc_id": "KB-K8S-402",
+    "title": "Enterprise Kubernetes Gateway & CLI Reference (v1.29+)",
+    "product": "Kubernetes",
+    "version": "1.29+",
+    "last_updated": "2026-09-14",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "kubectl get pods -n <namespace>",
+      "kubectl rollout status deployment/<name> -n <namespace>",
+      "kubectl logs deployment/<name> -n <namespace> --tail=100",
+      "kubectl describe pod <pod-name> -n <namespace>"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "kubectl run --generator=run-pod/v1",
+        "deprecated_since": "Kubernetes 1.18",
+        "replacement": "kubectl create deployment or kubectl run <name> --image=<img >",
+        "reason": "The --generator flag was removed in Kubernetes 1.18 and fails on modern clusters."
+      },
+      {
+        "command": "docker-shim",
+        "deprecated_since": "Kubernetes 1.24",
+        "replacement": "crictl ps / containerd runtime checks",
+        "reason": "Dockershim was removed in Kubernetes 1.24; use crictl with containerd."
+      },
+      {
+        "command": "kubectl apply --validate=true --record",
+        "deprecated_since": "Kubernetes 1.25",
+        "replacement": "kubectl apply -f <manifest.yaml> (use annotations or GitOps for revision tracking)",
+        "reason": "The --record flag is deprecated and slated for removal in modern kubectl."
+      }
+    ],
+    "excerpt": "In Kubernetes 1.24+, dockershim is removed; troubleshoot container runtimes with crictl instead of docker CLI. The --generator flag for kubectl run was removed in v1.18. Use kubectl rollout status to verify deployment health."
+  },
+  {
+    "doc_id": "KB-PG-215",
+    "title": "PostgreSQL Production Diagnostics & Version Compatibility Guide",
+    "product": "PostgreSQL",
+    "version": "12 through 16",
+    "last_updated": "2026-10-02",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "SELECT pid, state, query, wait_event_type FROM pg_stat_activity WHERE state <> 'idle';",
+      "SELECT * FROM pg_stat_database WHERE datname = current_database();",
+      "EXPLAIN (ANALYZE, BUFFERS) SELECT ...;",
+      "pg_ctl status -D /var/lib/postgresql/data"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "pg_xlog",
+        "deprecated_since": "PostgreSQL 10",
+        "replacement": "pg_wal directory and pg_wal_lsn_diff()",
+        "reason": "pg_xlog was renamed to pg_wal in PostgreSQL 10; referencing pg_xlog fails on PG 12-16."
+      },
+      {
+        "command": "pg_stat_io",
+        "deprecated_since": "Only available in PostgreSQL 16+",
+        "replacement": "Use pg_statio_user_tables and pg_stat_bgwriter on PostgreSQL 12-15",
+        "reason": "pg_stat_io system view was introduced in PostgreSQL 16 and does not exist in PostgreSQL 12, 13, 14, or 15."
+      },
+      {
+        "command": "SELECT current_query FROM pg_stat_activity",
+        "deprecated_since": "PostgreSQL 9.2",
+        "replacement": "SELECT query FROM pg_stat_activity",
+        "reason": "current_query column was renamed to query in PostgreSQL 9.2."
+      }
+    ],
+    "excerpt": "PostgreSQL 12-15 uses pg_statio_user_tables and pg_stat_bgwriter for I/O metrics. The pg_stat_io view is exclusive to PostgreSQL 16+. WAL logs reside in pg_wal (never pg_xlog since PG 10)."
+  },
+  {
+    "doc_id": "KB-WIN-108",
+    "title": "Windows Server 2022 Enterprise Service & TLS Troubleshooting",
+    "product": "Windows Server",
+    "version": "2022",
+    "last_updated": "2026-08-22",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "Get-Service -Name <ServiceName>",
+      "Restart-Service -Name <ServiceName>",
+      "Test-NetConnection -ComputerName <host> -Port 443",
+      "Get-WinEvent -LogName Application -MaxEvents 50"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "wmic service",
+        "deprecated_since": "Windows Server 2022 / Windows 11",
+        "replacement": "Get-CimInstance -ClassName Win32_Service or Get-Service",
+        "reason": "WMIC is deprecated in Windows Server 2022 and removed in newer Windows builds."
+      }
+    ],
+    "excerpt": "On Windows Server 2022, manage services using PowerShell Get-Service / Restart-Service and inspect connectivity with Test-NetConnection. Linux commands such as systemctl, journalctl, apt-get, or /etc/systemd paths are incompatible with Windows hosts."
+  },
+  {
+    "doc_id": "KB-NET-310",
+    "title": "Cloud API Gateway TLS, DNS & Connection Timeout Triage",
+    "product": "Enterprise API Gateway",
+    "version": "4.2",
+    "last_updated": "2026-10-18",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "curl -I https://api.client-domain.example/health",
+      "openssl s_client -connect <host>:443 -servername <host>",
+      "nslookup <hostname>"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "gateway-ctl --legacy-flush-tls",
+        "deprecated_since": "API Gateway 4.0",
+        "replacement": "gateway-cli cert reload --verify-chain",
+        "reason": "--legacy-flush-tls was removed in v4.0 and causes handshake drops if scripted."
+      }
+    ],
+    "excerpt": "502/504 errors after certificate rotation are frequently caused by mismatched intermediate chains, expired upstream mTLS certs, or backend connection pool exhaustion—not solely client firewalls. Verify TLS chain with openssl s_client and inspect upstream pool metrics before assuming firewall blocking."
+  },
+  {
+    "doc_id": "KB-AUTH-119",
+    "title": "Enterprise SSO & OIDC Token Verification Standard",
+    "product": "Identity Gateway",
+    "version": "3.4",
+    "last_updated": "2026-09-30",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "oidc-verify --issuer https://idp.example.com --aud api-prod",
+      "curl -s https://idp.example.com/.well-known/openid-configuration"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "sso-admin --disable-pkce",
+        "deprecated_since": "Identity Gateway 3.0",
+        "replacement": "Use PKCE S256 for all OAuth2/OIDC public and confidential clients",
+        "reason": "Disabling PKCE violates enterprise security baseline SEC-OIDC-02."
+      }
+    ],
+    "excerpt": "Always validate OIDC issuer discovery metadata, clock skew tolerance (<= 60s), and JWKS key rotation cache before recommending token revocation or client secret regeneration."
+  },
+  {
+    "doc_id": "KB-APPX-105",
+    "title": "AppX CLI v4+ Upgrade & Lifecycle Reference (Synthetic)",
+    "product": "AppX",
+    "version": "4.0+",
+    "last_updated": "2026-10-20",
+    "approval_status": "APPROVED",
+    "verified_commands": [
+      "appx upgrade",
+      "appx status --check"
+    ],
+    "deprecated_commands": [
+      {
+        "command": "appx update --legacy",
+        "deprecated_since": "AppX 4.0",
+        "replacement": "appx upgrade",
+        "reason": "The `appx update --legacy` syntax is deprecated and removed in AppX v4+; use `appx upgrade`."
+      }
+    ],
+    "excerpt": "AppX v4+ uses `appx upgrade` for package updates. The legacy command `appx update --legacy` is outdated and unsupported in v4+."
+  }
+]

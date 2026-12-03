@@ -1,0 +1,438 @@
+[
+  {
+    "id": "CASE-9031",
+    "type": "resolved-case",
+    "title": "Gateway v4.2 batch sync frozen near completion after overnight upgrade",
+    "summary": "Resolved case where sync jobs paused at 78-82% with timeout banners after the v4.2 rollout. Root cause was async batch worker pool starvation under latent upstream connections.",
+    "component": "Gateway",
+    "version": "v4.2",
+    "status": "Resolved with workaround",
+    "severity": "high",
+    "verification": "verified",
+    "symptomTerms": [
+      "batch sync stall",
+      "80% progress",
+      "timeout",
+      "upgrade",
+      "normal cpu",
+      "normal memory"
+    ],
+    "rootCauseTerms": [
+      "async worker",
+      "pool starvation",
+      "connection pool exhaustion",
+      "high latency"
+    ],
+    "environmentTerms": [
+      "gateway nodes",
+      "nightly batch",
+      "post-upgrade"
+    ],
+    "steps": [
+      "Confirm sync workers show long-held upstream connections in the gateway diagnostics log.",
+      "Temporarily raise batchWorker.maxPoolSize from 32 to 64 and lower connectionTimeout to 12s.",
+      "Restart only the batch worker service and rerun a single affected sync."
+    ],
+    "evidence": [
+      "Logs showed pending async tasks rising while host CPU remained below 45%.",
+      "Customer confirmed the workaround restored nightly completion the same day."
+    ],
+    "updatedAt": "2 days ago"
+  },
+  {
+    "id": "CASE-9088",
+    "type": "active-case",
+    "title": "Open peer case: v4.2 gateway batch jobs timing out at 80%",
+    "summary": "Another enterprise customer reported the same upgrade-related batch stall two hours ago. Escalation engineer is collecting thread dumps and network latency snapshots.",
+    "component": "Gateway",
+    "version": "v4.2",
+    "status": "Open \u00b7 escalated to engineering",
+    "severity": "critical",
+    "verification": "mixed",
+    "symptomTerms": [
+      "80% stall",
+      "timeout",
+      "gateway",
+      "v4.2",
+      "batch jobs"
+    ],
+    "rootCauseTerms": [
+      "pool exhaustion",
+      "worker contention"
+    ],
+    "environmentTerms": [
+      "nightly processing",
+      "enterprise cluster"
+    ],
+    "steps": [
+      "Link duplicates to the active incident channel before beginning a fresh investigation.",
+      "Capture gateway thread dump and average upstream latency at the time of the stall.",
+      "Apply the approved mitigation only if customer maintenance policy allows live worker restart."
+    ],
+    "evidence": [
+      "Opened 2 hours ago by TSR M. Chen.",
+      "Symptoms match the same progress plateau and timeout wording."
+    ],
+    "updatedAt": "2 hours ago"
+  },
+  {
+    "id": "BUG-3312",
+    "type": "bug",
+    "title": "Connection pool exhaustion in v4.2 async batch worker under high latency",
+    "summary": "Engineering bug tracking a regression introduced in gateway v4.2 where async batch workers do not recycle long-lived upstream connections fast enough, causing completion stalls without obvious host saturation.",
+    "component": "Gateway",
+    "version": "v4.2",
+    "status": "Fix in progress",
+    "severity": "critical",
+    "verification": "verified",
+    "symptomTerms": [
+      "batch stalls",
+      "timeouts near completion",
+      "no cpu spike",
+      "no memory spike"
+    ],
+    "rootCauseTerms": [
+      "connection pool exhaustion",
+      "async batch worker",
+      "upstream latency",
+      "thread starvation"
+    ],
+    "environmentTerms": [
+      "gateway",
+      "upgraded cluster"
+    ],
+    "steps": [
+      "Validate pool exhaustion by checking worker metrics for pendingTasks and leasedConnections growth.",
+      "Apply the documented maxPoolSize and timeout workaround from PB-109.",
+      "Subscribe the case to BUG-3312 for fix notifications."
+    ],
+    "evidence": [
+      "Reproduced by engineering against v4.2.0 and v4.2.1.",
+      "Temporary mitigation confirmed by three customers."
+    ],
+    "updatedAt": "45 minutes ago"
+  },
+  {
+    "id": "PB-109",
+    "type": "playbook",
+    "title": "Mitigating v4.2 Batch Worker Pool Exhaustion",
+    "summary": "Approved playbook for identifying and mitigating the v4.2 gateway batch worker regression while engineering prepares the patch.",
+    "component": "Gateway",
+    "version": "v4.2",
+    "status": "Approved",
+    "severity": "high",
+    "verification": "verified",
+    "symptomTerms": [
+      "sync timeout",
+      "batch progress stall",
+      "80 percent hang"
+    ],
+    "rootCauseTerms": [
+      "pool exhaustion",
+      "batch worker",
+      "serializer latency"
+    ],
+    "environmentTerms": [
+      "gateway nodes",
+      "nightly syncs"
+    ],
+    "steps": [
+      "Check gateway_worker_pending_tasks and gateway_worker_leased_connections over a 5-minute window.",
+      "Increase batchWorker.maxPoolSize to 64, reduce batchWorker.queueBackoffMs to 500, and set connectionTimeout to 12s.",
+      "Run a validation sync and confirm progress moves beyond 80% with a stable queue depth."
+    ],
+    "evidence": [
+      "Playbook approved by Support Operations and Gateway Engineering.",
+      "Use only for v4.2.x; remove override after the permanent fix ships."
+    ],
+    "caution": "Do not reuse this workaround on v4.1 or v5.0 because the worker model differs.",
+    "updatedAt": "1 day ago"
+  },
+  {
+    "id": "CASE-9199",
+    "type": "active-case",
+    "title": "EU tenants looping after MFA verification on Identity Cloud",
+    "summary": "Active case opened this morning after patch 6.8.3. Users complete MFA but the redirect spinner never resolves for EU-hosted tenants.",
+    "component": "Identity Cloud",
+    "version": "v6.8.3",
+    "status": "Open \u00b7 incident bridge active",
+    "severity": "critical",
+    "verification": "mixed",
+    "symptomTerms": [
+      "mfa verification",
+      "spinner",
+      "sign-in hang",
+      "eu region",
+      "multiple tenants"
+    ],
+    "rootCauseTerms": [
+      "redirect loop",
+      "session cookie race",
+      "regional edge cache"
+    ],
+    "environmentTerms": [
+      "eu hosted",
+      "morning patch",
+      "tenant-wide impact"
+    ],
+    "steps": [
+      "Check whether the customer is on EU edge clusters and patch 6.8.3.",
+      "Link the case to the active incident and stop duplicate tenant-by-tenant debugging.",
+      "Collect HAR file and final redirect URL only if engineering requests missing evidence."
+    ],
+    "evidence": [
+      "Pattern confirmed across five tenants in the last three hours.",
+      "Incident commander already assigned."
+    ],
+    "updatedAt": "35 minutes ago"
+  },
+  {
+    "id": "BUG-3401",
+    "type": "bug",
+    "title": "Identity Cloud 6.8.3 EU redirect loop after MFA token exchange",
+    "summary": "A regression in the 6.8.3 auth callback pipeline can leave EU tenants in a spinner state after MFA because the regional edge cache serves a stale callback contract.",
+    "component": "Identity Cloud",
+    "version": "v6.8.3",
+    "status": "Investigating",
+    "severity": "critical",
+    "verification": "verified",
+    "symptomTerms": [
+      "mfa spinner",
+      "login hangs",
+      "eu auth issue",
+      "sign-in not completing"
+    ],
+    "rootCauseTerms": [
+      "stale callback contract",
+      "edge cache",
+      "token exchange"
+    ],
+    "environmentTerms": [
+      "eu region",
+      "multiple tenants",
+      "post patch"
+    ],
+    "steps": [
+      "Route all new matching tickets to the incident queue and capture tenant region metadata.",
+      "If approved by ops, purge the impacted EU callback cache partition.",
+      "Track engineering updates on BUG-3401 before suggesting customer-specific config changes."
+    ],
+    "evidence": [
+      "Engineering reproduced on two EU staging tenants.",
+      "No stable workaround yet beyond cache purge under approval."
+    ],
+    "updatedAt": "20 minutes ago"
+  },
+  {
+    "id": "PB-145",
+    "type": "playbook",
+    "title": "Identity login redirect diagnostics during active incidents",
+    "summary": "A diagnostic-only playbook used when login flows hang without a confirmed tenant-specific fix.",
+    "component": "Identity Cloud",
+    "version": "v6.8.x",
+    "status": "Approved diagnostic",
+    "severity": "medium",
+    "verification": "verified",
+    "symptomTerms": [
+      "spinner",
+      "redirect",
+      "login",
+      "mfa"
+    ],
+    "rootCauseTerms": [
+      "callback tracing",
+      "cookie inspection",
+      "cache validation"
+    ],
+    "environmentTerms": [
+      "identity",
+      "regional auth"
+    ],
+    "steps": [
+      "Capture final callback URL, region, and browser timing waterfall.",
+      "Check auth_edge_callback_cache_hit and staleContractVersion metrics.",
+      "Pause ad hoc troubleshooting if a matching incident bridge is already open."
+    ],
+    "evidence": [
+      "Approved for use during incidents to standardize evidence collection.",
+      "Does not prescribe a permanent fix."
+    ],
+    "caution": "Diagnostic-only playbook; do not represent as a confirmed customer fix.",
+    "updatedAt": "3 days ago"
+  },
+  {
+    "id": "CASE-8871",
+    "type": "resolved-case",
+    "title": "Legacy auth spinner caused by custom IdP cookie domain mismatch",
+    "summary": "Older case resolved through tenant-specific SSO cookie updates on v6.6. The symptom overlaps with modern MFA spinner reports but the cause differs.",
+    "component": "Identity Cloud",
+    "version": "v6.6",
+    "status": "Resolved",
+    "severity": "medium",
+    "verification": "verified",
+    "symptomTerms": [
+      "spinner after login",
+      "sso hang",
+      "cookie issue"
+    ],
+    "rootCauseTerms": [
+      "cookie domain mismatch",
+      "legacy idp"
+    ],
+    "environmentTerms": [
+      "custom sso",
+      "older auth stack"
+    ],
+    "steps": [
+      "Validate tenant cookie scope against custom IdP domain settings.",
+      "Update the tenant SSO cookie policy if the environment still uses the legacy auth stack."
+    ],
+    "evidence": [
+      "Case resolved in v6.6 only.",
+      "Not applicable to standard 6.8.3 EU incident path."
+    ],
+    "caution": "Version mismatch: this fix belongs to the legacy auth flow and may mislead current triage.",
+    "updatedAt": "6 months ago"
+  },
+  {
+    "id": "CASE-9240",
+    "type": "resolved-case",
+    "title": "Analytics export metadata missing in commercial cloud after v4.9",
+    "summary": "Historical case where export bundles were empty because a deprecated metadata collector was disabled during upgrade. This record is from an older major version and standard cloud only.",
+    "component": "Analytics Hub",
+    "version": "v4.9",
+    "status": "Resolved with deprecated workaround",
+    "severity": "medium",
+    "verification": "mixed",
+    "symptomTerms": [
+      "empty export bundle",
+      "scheduled export completed",
+      "no explicit error"
+    ],
+    "rootCauseTerms": [
+      "deprecated collector",
+      "metadata bundle",
+      "old exporter"
+    ],
+    "environmentTerms": [
+      "commercial cloud",
+      "legacy exporter"
+    ],
+    "steps": [
+      "Re-enable the deprecated metadata collector and rerun the exporter.",
+      "Backfill missing metadata using the legacy export job."
+    ],
+    "evidence": [
+      "Worked on v4.9 commercial cloud tenants.",
+      "Collector path removed in v5.0 and absent in GovCloud."
+    ],
+    "caution": "Outdated precedent: the workaround is obsolete on v5.0 and should not be applied to GovCloud.",
+    "updatedAt": "4 months ago"
+  },
+  {
+    "id": "PB-152",
+    "type": "playbook",
+    "title": "Telemetry audit bundle collection for Analytics Hub v5.0",
+    "summary": "Diagnostic playbook for missing telemetry bundles in Analytics Hub v5.0 environments, especially when the export itself succeeds without explicit errors.",
+    "component": "Analytics Hub",
+    "version": "v5.0",
+    "status": "Approved diagnostic",
+    "severity": "medium",
+    "verification": "verified",
+    "symptomTerms": [
+      "empty telemetry bundle",
+      "successful export",
+      "no error"
+    ],
+    "rootCauseTerms": [
+      "collector registration",
+      "governance filters",
+      "audit packaging"
+    ],
+    "environmentTerms": [
+      "govcloud",
+      "scheduled exports",
+      "analytics hub"
+    ],
+    "steps": [
+      "Confirm whether the telemetry-audit collector is registered in the target environment profile.",
+      "Compare GovCloud policy filters against commercial defaults for audit packaging exclusions.",
+      "Capture auditBundleManifest.json and collector registry output for escalation."
+    ],
+    "evidence": [
+      "Approved as the first-response diagnostic flow for v5.0 bundle anomalies.",
+      "Used when no confirmed engineering fix exists yet."
+    ],
+    "caution": "Collect evidence and escalate if the bundle remains empty; this playbook is not a confirmed fix.",
+    "updatedAt": "5 hours ago"
+  },
+  {
+    "id": "BUG-3504",
+    "type": "bug",
+    "title": "Pending investigation: GovCloud telemetry audit packaging gap on Analytics Hub v5.0",
+    "summary": "Suspected product gap where GovCloud policy filters may exclude telemetry audit artifacts after the v5.0 packaging rewrite. Engineering has not yet confirmed root cause.",
+    "component": "Analytics Hub",
+    "version": "v5.0",
+    "status": "Needs reproduction",
+    "severity": "high",
+    "verification": "unverified",
+    "symptomTerms": [
+      "empty audit bundle",
+      "govcloud",
+      "scheduled export"
+    ],
+    "rootCauseTerms": [
+      "packaging gap",
+      "policy exclusion",
+      "telemetry audit"
+    ],
+    "environmentTerms": [
+      "v5.0",
+      "govcloud"
+    ],
+    "steps": [
+      "Gather the artifacts requested in PB-152 before opening or updating engineering escalation.",
+      "Avoid promising a product defect until reproduction is confirmed."
+    ],
+    "evidence": [
+      "Single internal repro attempt still inconclusive.",
+      "No customer-confirmed workaround available."
+    ],
+    "caution": "Low-confidence bug candidate; keep guidance grounded to evidence collection only.",
+    "updatedAt": "90 minutes ago"
+  },
+  {
+    "id": "CASE-9309",
+    "type": "active-case",
+    "title": "Open GovCloud case with empty telemetry audit bundle after v5.0 upgrade",
+    "summary": "Active case from another public sector account reporting the same missing bundle behavior with successful export completion and no explicit error.",
+    "component": "Analytics Hub",
+    "version": "v5.0",
+    "status": "Open \u00b7 awaiting diagnostic artifacts",
+    "severity": "high",
+    "verification": "mixed",
+    "symptomTerms": [
+      "empty bundle",
+      "govcloud",
+      "successful export",
+      "no error"
+    ],
+    "rootCauseTerms": [
+      "audit package",
+      "policy filter"
+    ],
+    "environmentTerms": [
+      "public sector",
+      "v5.0"
+    ],
+    "steps": [
+      "Link the ticket as a peer case and share artifact collection status.",
+      "Use PB-152 to standardize diagnostics before escalation."
+    ],
+    "evidence": [
+      "Opened yesterday by Public Sector pod.",
+      "No confirmed fix yet."
+    ],
+    "updatedAt": "1 day ago"
+  }
+]

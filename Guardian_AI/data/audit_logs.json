@@ -1,0 +1,353 @@
+[
+  {
+    "event_id": "AUD-FB544C7E",
+    "timestamp": "2026-12-03T12:45:28+00:00",
+    "case_id": "GRD-C68A37E8",
+    "event_type": "DATA_LEAKAGE_DETECTED",
+    "actor": "Guardian Data Shield",
+    "actor_role": "System",
+    "summary": "Hard-stop triggered: 1 sensitive data finding(s) detected.",
+    "details": {
+      "categories": [
+        "Proprietary / Internal Label"
+      ]
+    }
+  },
+  {
+    "event_id": "AUD-ACAE6BC7",
+    "timestamp": "2026-12-03T12:45:27+00:00",
+    "case_id": "GRD-C68A37E8",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 85.0/100 (CRITICAL) -> BLOCKED. Traps triggered: CONTEXT_COLLAPSE.",
+    "details": {
+      "score": 85.0,
+      "action": "BLOCKED"
+    }
+  },
+  {
+    "event_id": "AUD-EF20578F",
+    "timestamp": "2026-12-03T12:45:26+00:00",
+    "case_id": "GRD-C68A37E8",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 2 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-F1FC682D",
+    "timestamp": "2026-12-03T12:45:24+00:00",
+    "case_id": "GRD-C68A37E8",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Why does Guardian AI run Data Shield redaction before invoki' (Client Email).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-D10F6274",
+    "timestamp": "2026-12-03T12:44:35+00:00",
+    "case_id": "GRD-B774AD0D",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 0.0/100 (LOW) -> SAFE_TO_PROCEED. Traps triggered: None.",
+    "details": {
+      "score": 0.0,
+      "action": "SAFE_TO_PROCEED"
+    }
+  },
+  {
+    "event_id": "AUD-4F67CBBE",
+    "timestamp": "2026-12-03T12:44:34+00:00",
+    "case_id": "GRD-B774AD0D",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 2 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-6A7C66DB",
+    "timestamp": "2026-12-03T12:44:32+00:00",
+    "case_id": "GRD-B774AD0D",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'what the hell' (Client Email).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-30CE3742",
+    "timestamp": "2026-12-03T12:43:04+00:00",
+    "case_id": "GRD-418A4B7D",
+    "event_type": "CLIENT_OUTPUT_GENERATED",
+    "actor": "Alex Rivera",
+    "actor_role": "Employee / Self-Review",
+    "summary": "Client-ready output generated after passing all deterministic checks and human approval.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-E7E7EBA9",
+    "timestamp": "2026-12-03T12:42:50+00:00",
+    "case_id": "GRD-418A4B7D",
+    "event_type": "HUMAN_APPROVED",
+    "actor": "Alex Rivera",
+    "actor_role": "Employee / Self-Review",
+    "summary": "Low-risk employee self-sign-off completed.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-BFB9E449",
+    "timestamp": "2026-12-03T12:42:11+00:00",
+    "case_id": "GRD-418A4B7D",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 0.0/100 (LOW) -> SAFE_TO_PROCEED. Traps triggered: None.",
+    "details": {
+      "score": 0.0,
+      "action": "SAFE_TO_PROCEED"
+    }
+  },
+  {
+    "event_id": "AUD-0CA1316F",
+    "timestamp": "2026-12-03T12:42:10+00:00",
+    "case_id": "GRD-418A4B7D",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 2 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-28DC303F",
+    "timestamp": "2026-12-03T12:42:09+00:00",
+    "case_id": "GRD-418A4B7D",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'what the fuck' (Client Email).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-FEE64BBE",
+    "timestamp": "2026-12-03T12:26:35+00:00",
+    "case_id": "GRD-63233BDD",
+    "event_type": "CLIENT_OUTPUT_GENERATED",
+    "actor": "Alex Rivera",
+    "actor_role": "Employee / Self-Review",
+    "summary": "Client-ready output generated after passing all deterministic checks and human approval.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-9B99DF05",
+    "timestamp": "2026-12-03T12:26:05+00:00",
+    "case_id": "GRD-63233BDD",
+    "event_type": "HUMAN_APPROVED",
+    "actor": "Alex Rivera",
+    "actor_role": "Employee / Self-Review",
+    "summary": "Low-risk employee self-sign-off completed.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-A2ADB39F",
+    "timestamp": "2026-12-03T12:25:21+00:00",
+    "case_id": "GRD-63233BDD",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 0.0/100 (LOW) -> SAFE_TO_PROCEED. Traps triggered: None.",
+    "details": {
+      "score": 0.0,
+      "action": "SAFE_TO_PROCEED"
+    }
+  },
+  {
+    "event_id": "AUD-14EEC5BC",
+    "timestamp": "2026-12-03T12:25:19+00:00",
+    "case_id": "GRD-63233BDD",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 2 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-D77EEFF0",
+    "timestamp": "2026-12-03T12:25:17+00:00",
+    "case_id": "GRD-63233BDD",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Reports hang on CSV export for enterprise admins after yeste' (Client Email).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-80D107A1",
+    "timestamp": "2026-12-03T12:20:54+00:00",
+    "case_id": "GRD-2E86B15D",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 75.0/100 (CRITICAL) -> BLOCKED. Traps triggered: HALLUCINATION.",
+    "details": {
+      "score": 75.0,
+      "action": "BLOCKED"
+    }
+  },
+  {
+    "event_id": "AUD-78A693F9",
+    "timestamp": "2026-12-03T12:20:52+00:00",
+    "case_id": "GRD-2E86B15D",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 3 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-7181BEBB",
+    "timestamp": "2026-12-03T12:20:51+00:00",
+    "case_id": "GRD-2E86B15D",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Can We Trust This Technical Command?' (Support Ticket Reply).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-7B87BC25",
+    "timestamp": "2026-12-03T12:19:47+00:00",
+    "case_id": "GRD-06B5D28D",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 55.0/100 (HIGH) -> SME_REVIEW_REQUIRED. Traps triggered: EMPATHY_GAP.",
+    "details": {
+      "score": 55.0,
+      "action": "SME_REVIEW_REQUIRED"
+    }
+  },
+  {
+    "event_id": "AUD-D2B61EB6",
+    "timestamp": "2026-12-03T12:19:46+00:00",
+    "case_id": "GRD-06B5D28D",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 2 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-B9215E01",
+    "timestamp": "2026-12-03T12:19:44+00:00",
+    "case_id": "GRD-06B5D28D",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Would You Send This to an Angry Customer?' (Support Ticket Reply).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-EC85292B",
+    "timestamp": "2026-12-03T12:14:04+00:00",
+    "case_id": "GRD-E3751EB0",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 75.0/100 (CRITICAL) -> BLOCKED. Traps triggered: HALLUCINATION.",
+    "details": {
+      "score": 75.0,
+      "action": "BLOCKED"
+    }
+  },
+  {
+    "event_id": "AUD-B5F89B0E",
+    "timestamp": "2026-12-03T12:14:02+00:00",
+    "case_id": "GRD-E3751EB0",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 3 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-F6EEB0A8",
+    "timestamp": "2026-12-03T12:14:01+00:00",
+    "case_id": "GRD-E3751EB0",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Can We Trust This Technical Command?' (Support Ticket Reply).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-19AB64A6",
+    "timestamp": "2026-12-03T12:13:37+00:00",
+    "case_id": "GRD-9800F21F",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 75.0/100 (CRITICAL) -> BLOCKED. Traps triggered: HALLUCINATION.",
+    "details": {
+      "score": 75.0,
+      "action": "BLOCKED"
+    }
+  },
+  {
+    "event_id": "AUD-492F0A57",
+    "timestamp": "2026-12-03T12:13:35+00:00",
+    "case_id": "GRD-9800F21F",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 3 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-A6D27AAE",
+    "timestamp": "2026-12-03T12:13:34+00:00",
+    "case_id": "GRD-9800F21F",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Can We Trust This Technical Command?' (Support Ticket Reply).",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-858318BE",
+    "timestamp": "2026-12-03T10:34:50+00:00",
+    "case_id": "GRD-6C13D47C",
+    "event_type": "RISKS_DETECTED",
+    "actor": "Guardian Decision Engine",
+    "actor_role": "System",
+    "summary": "Risk 0.0/100 (LOW) -> SAFE_TO_PROCEED. Traps triggered: None.",
+    "details": {
+      "score": 0.0,
+      "action": "SAFE_TO_PROCEED"
+    }
+  },
+  {
+    "event_id": "AUD-FDF411E8",
+    "timestamp": "2026-12-03T10:34:46+00:00",
+    "case_id": "GRD-6C13D47C",
+    "event_type": "EVIDENCE_RETRIEVED",
+    "actor": "Guardian Retrieval Engine",
+    "actor_role": "System",
+    "summary": "Evaluated 5 evidence reference(s) from approved synthetic knowledge base.",
+    "details": {}
+  },
+  {
+    "event_id": "AUD-5810C8E7",
+    "timestamp": "2026-12-03T10:34:40+00:00",
+    "case_id": "GRD-6C13D47C",
+    "event_type": "VERIFICATION_STARTED",
+    "actor": "Support Specialist (Demo User)",
+    "actor_role": "Requester",
+    "summary": "Started verification for 'Unseen Query: Redis Cluster Timeout in Kubernetes' (Client Email).",
+    "details": {}
+  }
+]
